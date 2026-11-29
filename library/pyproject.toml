@@ -1,6 +1,6 @@
 [project]
 name = "streamembed"
-version = "0.3.3"
+version = "0.3.4"
 description = "Search your own screen history by describing what you saw, from screenshots, on your machine"
 readme = "PYPI.md"
 license = "Apache-2.0"
@@ -15,10 +15,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 # The engine re-implements parts of the Qwen3-VL forward against transformers internals, so torch and transformers stay pinned
-# to the versions its outputs were checked for equality with.
+# to the versions its outputs were checked for equality with. torch 2.13 and later free the MPS graph cache in torch.mps.empty_cache();
+# with 2.8 the capture process grew by about 5 MB per encoded frame on Apple silicon (issue #1).
 dependencies = [
-    "torch==2.8.0",
-    "torchvision==0.23.0",
+    "torch==2.14.1",
+    "torchvision==0.29.2",
     "transformers==5.17.0",
     "qwen-vl-utils==0.0.14",
     "huggingface-hub>=0.30",
