@@ -271,8 +271,19 @@ def private(app: str | None, title: str | None) -> bool:
     return any(x.casefold() in a for x in lists[0]) or any(x.casefold() in t for x in lists[1])
 
 
+_SCK: list = []        # sckgrab.available(), checked once
+
+
 def _grabber():
-    """mss.MSS (mss 10.2 and later; mss.mss is deprecated there), else mss.mss."""
+    """macOS 14 and later: ScreenCaptureKit (sckgrab.Grab, mss for a grab it cannot make). Elsewhere mss.MSS (mss 10.2 and later; mss.mss
+    is deprecated there), else mss.mss."""
+    if MACOS:
+        if not _SCK:
+            from . import sckgrab
+            _SCK.append(sckgrab.available())
+        if _SCK[0]:
+            from .sckgrab import Grab
+            return Grab
     import mss
     return getattr(mss, "MSS", None) or mss.mss
 

@@ -28,6 +28,7 @@ dependencies = [
     "pillow>=11",
     "mss>=9,<11",          # mss.MSS from 10.2, mss.mss before (capture._grabber)
     "pyobjc-framework-Quartz>=10; sys_platform == 'darwin'",
+    "pyobjc-framework-ScreenCaptureKit>=10.1; sys_platform == 'darwin'",     # screen grabs on macOS 14+ (sckgrab); mss elsewhere
 ]
 
 [project.urls]
